@@ -782,7 +782,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.874404, y: 6.88169, z: -10}
+  m_LocalPosition: {x: -5.8822665, y: 6.88166, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14728,10 +14728,6 @@ PrefabInstance:
     - target: {fileID: 5539985093102333775, guid: 6da04d34c273b694b9e9bc97033ec5ed, type: 3}
       propertyPath: m_Name
       value: OkanPlayer
-      objectReference: {fileID: 0}
-    - target: {fileID: 5539985093102333775, guid: 6da04d34c273b694b9e9bc97033ec5ed, type: 3}
-      propertyPath: m_TagString
-      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 7380650899398351162, guid: 6da04d34c273b694b9e9bc97033ec5ed, type: 3}
       propertyPath: m_LocalPosition.x
