@@ -4,7 +4,7 @@ using UnityEngine.InputSystem; // InputValue sınıfını kullanabilmek için In
 public class PlayerMovement : MonoBehaviour
 {
     Vector2 moveInput; // Move (Hareket) eyleminin son değerini tutacak olan alan (field).
-    Rigidbody2D body;    // Rigidbody2D referansını tutacak değişken[cite: 11]
+    Rigidbody2D body;    // Rigidbody2D referansını tutacak değişken
     Animator animator; // Animator'ı tutacak değişken
     
     BoxCollider2D feetCollider;       // Evren's feet: what he stands on

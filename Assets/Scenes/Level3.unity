@@ -14729,6 +14729,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OkanPlayer
       objectReference: {fileID: 0}
+    - target: {fileID: 5539985093102333775, guid: 6da04d34c273b694b9e9bc97033ec5ed, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 7380650899398351162, guid: 6da04d34c273b694b9e9bc97033ec5ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.88

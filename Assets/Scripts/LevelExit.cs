@@ -1,28 +1,34 @@
-using System.Collections;          // IEnumerator için gerekli
+using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement; // SceneManager için gerekli
+using UnityEngine.SceneManagement;
 
 public class LevelExit : MonoBehaviour
 {
-    [SerializeField] float levelLoadDelay = 1f; // Gerçek zamanlı bekleme süresi (saniye)
+    [SerializeField] float levelLoadDelay = 1f;
 
-    bool isLeaving; // Oyuncu kapıdan çıkıyorsa true olur, kapının iki kez tetiklenmesini önler
+    bool isLeaving;
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player")) return; // Sadece oyuncu kapıyı açabilir
-        if (isLeaving) return;                   // İkinci collider veya tekrar girişi yoksay
+        if (!other.CompareTag("Player")) return;
+        if (isLeaving) return;
 
         isLeaving = true;
-        StartCoroutine(LoadNextLevel());         // Coroutine'i başlat ve bu kareyi bitir
+        StartCoroutine(LoadNextLevel());
     }
 
     IEnumerator LoadNextLevel()
     {
-        // levelLoadDelay kadar bekle; bu sırada oyun normal çalışmaya devam eder
         yield return new WaitForSecondsRealtime(levelLoadDelay);
 
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(currentSceneIndex + 1);
+        int nextSceneIndex = currentSceneIndex + 1;
+
+        if (nextSceneIndex == SceneManager.sceneCountInBuildSettings)
+        {
+            nextSceneIndex = 0; // Son bölümden sonra Level1'e (0) dön
+        }
+
+        SceneManager.LoadScene(nextSceneIndex);
     }
 }
