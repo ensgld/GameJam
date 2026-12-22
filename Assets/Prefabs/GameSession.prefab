@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5096167197543218450}
   - component: {fileID: 2301681314063914173}
+  - component: {fileID: 3295315505773718020}
   m_Layer: 0
   m_Name: GameSession
   m_TagString: Untagged
@@ -44,3 +45,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12c0a1364ed26884b9299958cff99703, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSession
+  playerLives: 3
+  deathDelay: 1
+--- !u!114 &3295315505773718020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2548825603824809536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c64c6f8a7a7534d3fa55323b99bcde34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseControl

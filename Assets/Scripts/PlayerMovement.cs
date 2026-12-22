@@ -136,12 +136,9 @@ public class PlayerMovement : MonoBehaviour
         return Mathf.Abs(body.linearVelocity.x) > Mathf.Epsilon;
     }
 
-
-    void Die()
+    public void KillPlayer()
     {
-        // Is any of Evren's colliders, body or feet, touching an enemy or a hazard?
-        // The Rigidbody 2D asks all of them at once. No? Then all is well.
-        if (!body.IsTouchingLayers(dangerMask)) return;
+        if (!isAlive) return;   // already dead, don't do it again
 
         isAlive = false;   // from now on Update, OnMove and OnJump stop at once
         animator.SetTrigger(DyingHash);   // Any State -> Dying
@@ -149,10 +146,23 @@ public class PlayerMovement : MonoBehaviour
         // he may have died on a ladder
         body.linearVelocity = deathKick;
         // up and awa
-        GetComponent<SpriteRenderer>().color = Color.red;   // no more collisions with anything
+        GetComponent<SpriteRenderer>().color = Color.red;
 
         // Can ve sahne yönetimi GameSession'ın işi: onu bul ve ölümü bildir.
         FindAnyObjectByType<GameSession>().ProcessPlayerDeath();
+
+
+
+
+
+    }
+    void Die()
+    {
+        // Is any of Evren's colliders, body or feet, touching an enemy or a hazard?
+        // The Rigidbody 2D asks all of them at once. No? Then all is well.
+        if (!body.IsTouchingLayers(dangerMask)) return;
+
+        KillPlayer();   // ölüm işlemleri
     }
 
 
