@@ -252,5 +252,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af5ae384ce61548dc8dc0900646098f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
-  levelTime: 60
+  levelTime: 40
   timerText: {fileID: 6408634973304127789}
