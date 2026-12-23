@@ -27,6 +27,7 @@ public class EnemyMovement : MonoBehaviour
     // sensor). Either way: turn around.
     void OnTriggerExit2D(Collider2D other)
     {
+        if (other.CompareTag("DeathMushroom")) return; 
         moveSpeed = -moveSpeed;   // the same speed, the other way
         FlipFacing();
     }

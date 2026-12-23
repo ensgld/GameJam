@@ -136,6 +136,11 @@ public class PlayerMovement : MonoBehaviour
         return Mathf.Abs(body.linearVelocity.x) > Mathf.Epsilon;
     }
 
+    public bool IsAlive()
+    {
+        return isAlive;
+    }
+
     public void KillPlayer()
     {
         if (!isAlive) return;   // already dead, don't do it again
@@ -149,7 +154,12 @@ public class PlayerMovement : MonoBehaviour
         GetComponent<SpriteRenderer>().color = Color.red;
 
         // Can ve sahne yönetimi GameSession'ın işi: onu bul ve ölümü bildir.
-        FindAnyObjectByType<GameSession>().ProcessPlayerDeath();
+        GameSession session = FindAnyObjectByType<GameSession>();
+     if (session != null)
+    {
+      session.RecordDeathLocation(transform.position);
+       session.ProcessPlayerDeath();
+    }
 
 
 

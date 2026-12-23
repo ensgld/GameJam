@@ -47,6 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameSession
   playerLives: 3
   deathDelay: 1
+  deathMushroomPrefab: {fileID: 8097370958169631722, guid: ff9632b054a993d45a772ef69348e372, type: 3}
+  mushroomYOffset: 0.2
 --- !u!114 &3295315505773718020
 MonoBehaviour:
   m_ObjectHideFlags: 0

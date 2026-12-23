@@ -13,13 +13,18 @@ public class LevelExit : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         if (isLeaving) return;
 
+        PlayerMovement player = other.GetComponent<PlayerMovement>();
+        if (player == null || !player.IsAlive()) return; // Dead players cannot trigger the exit door
+
         isLeaving = true;
-        StartCoroutine(LoadNextLevel());
+        StartCoroutine(LoadNextLevel(player));
     }
 
-    IEnumerator LoadNextLevel()
+    IEnumerator LoadNextLevel(PlayerMovement player)
     {
         yield return new WaitForSecondsRealtime(levelLoadDelay);
+
+        if (player == null || !player.IsAlive()) yield break; // Cancel transition if player died during the delay
 
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         int nextSceneIndex = currentSceneIndex + 1;

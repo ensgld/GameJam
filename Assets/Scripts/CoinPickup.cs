@@ -15,6 +15,9 @@ public class CoinPickup : MonoBehaviour
         if (!other.CompareTag("Player")) return; // Sadece oyuncu coin toplayabilir
         if (wasCollected) return;                // İkinci collider geldiyse hemen çık
 
+        PlayerMovement player = other.GetComponent<PlayerMovement>();
+        if (player == null || !player.IsAlive()) return; // Dead players cannot collect coins
+
         wasCollected = true;
 
         if (coinPickupSFX != null)

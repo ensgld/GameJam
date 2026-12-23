@@ -1,11 +1,18 @@
-using System.Collections;          // IEnumerator için gerekli
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement; // SceneManager için gerekli
+using UnityEngine.SceneManagement;
 
 public class GameSession : MonoBehaviour
 {
-    [SerializeField] int playerLives = 3;   // Oyun başlangıcındaki can sayısı
-    [SerializeField] float deathDelay = 1f; // Yeniden yükleme öncesi düşme/bekleme süresi
+    [SerializeField] int playerLives = 3;
+    [SerializeField] float deathDelay = 1f;
+
+    [Header("The Cave Remembers")]
+    [SerializeField] GameObject deathMushroomPrefab;
+    [SerializeField] float mushroomYOffset = 0.25f;
+
+    Dictionary<int, List<Vector3>> deathLocations = new Dictionary<int, List<Vector3>>();
 
     void Awake()
     {
@@ -18,6 +25,38 @@ public class GameSession : MonoBehaviour
         else
         {
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+    }
+
+    void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    public void RecordDeathLocation(Vector3 deathPosition)
+    {
+        int sceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        if (!deathLocations.ContainsKey(sceneIndex))
+        {
+            deathLocations[sceneIndex] = new List<Vector3>();
+        }
+
+        Vector3 spawnPos = deathPosition + new Vector3(0f, mushroomYOffset, 0f);
+        deathLocations[sceneIndex].Add(spawnPos);
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (deathMushroomPrefab == null) return;
+
+        if (deathLocations.TryGetValue(scene.buildIndex, out List<Vector3> positions))
+        {
+            foreach (Vector3 pos in positions)
+            {
+                Instantiate(deathMushroomPrefab, pos, Quaternion.identity);
+            }
         }
     }
 
@@ -28,16 +67,15 @@ public class GameSession : MonoBehaviour
 
     IEnumerator RestartAfterDelay()
     {
-        // Ölüm animasyonu ve fırlama hareketi için kısa bir süre bekle
         yield return new WaitForSecondsRealtime(deathDelay);
 
         if (playerLives > 1)
         {
-            TakeLife();         // Hâlâ can var: 1 can eksilt ve aynı bölümü yeniden başlat
+            TakeLife();
         }
         else
         {
-            ResetGameSession(); // Son candı: Level1'den 3 yeni canla başla
+            ResetGameSession();
         }
     }
 
@@ -50,6 +88,7 @@ public class GameSession : MonoBehaviour
 
     void ResetGameSession()
     {
+        deathLocations.Clear(); // Level1 yüklenmeden önce eski mantarları temizle
         SceneManager.LoadScene(0);
         Destroy(gameObject);
     }
